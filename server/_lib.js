@@ -1,5 +1,6 @@
 export function json(res,status,body){res.status(status).setHeader('Content-Type','application/json');res.setHeader('Cache-Control','no-store');res.end(JSON.stringify(body))}
-export async function body(req){if(req.body&&typeof req.body==='object')return req.body;let s='';for await(const c of req)s+=c;if(s.length>150000)throw new Error('Payload too large');return s?JSON.parse(s):{}}
+export async function body(req){if(req.body&&typeof req.body==='object')return req.body;let s='';for await(const c of req)s+=c;if(s.length>150000)throw new Error('Payload too large');if(!s)return {};try{return JSON.parse(s)}catch{throw Object.assign(new Error('Invalid JSON'),{status:400,code:'INVALID_JSON'})}}
+export const escHtml=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function bearer(req){const h=req.headers.authorization||'';return h.startsWith('Bearer ')?h.slice(7):null}
 export const supabasePublicKey=()=>process.env.SUPABASE_PUBLISHABLE_KEY||process.env.SUPABASE_ANON_KEY;
 export const supabaseSecretKey=()=>process.env.SUPABASE_SECRET_KEY||process.env.SUPABASE_SERVICE_ROLE_KEY;

@@ -13,6 +13,14 @@
 - Următorul pas: deschide `/api/calendar` și vezi dacă scrie CALENDAR_NOT_CONFIGURED (variabile/redeploy)
   sau CALENDAR_PROVIDER_ERROR (cheie, Calendar ID sau partajare greșite).
 
+## Ramura „imbunatatiri” (de verificat și unit în main)
+- Joburile create în consolă apar și candidaților (se încarcă din baza de date) și au un test ales din listă.
+- Candidatul vede verdictul serverului; dacă trimiterea eșuează, primește mesaj clar.
+- Fără calendar conectat, în modul cloud nu se mai oferă ore false: candidatul e anunțat că va fi contactat.
+- Consola: sesiune expirată detectată, buton „Ieșire din cont”, joburi din baza de date, audit în română, linkuri de job clicabile.
+- Securitate: emailuri cu nume escapate, limită la login/email/calendar/interviuri, JSON invalid -> 400, indiciul întrebării nu mai e trimis la AI.
+- Texte în română pe toate paginile; linkul spre consolă scos din pagina candidatului.
+
 ## Apoi
 1. Email (Resend): RESEND_API_KEY + EMAIL_FROM cu domeniu verificat.
 2. Texte legale finale pentru primul client.
