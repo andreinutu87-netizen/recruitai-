@@ -1,0 +1,9 @@
+import fs from 'node:fs';import path from 'node:path';import vm from 'node:vm';
+const root=path.resolve(process.cwd());
+const ctx={window:{}};vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(root,'assets/assessments.js'),'utf8').replace(/const photo=.*?;\n/s,"const photo=(name,alt)=>()=>'';\n"),ctx);
+const banks=ctx.window.RECRUITAI_BANKS;if(!banks)throw new Error('Assessment banks missing');for(const [name,qs] of Object.entries(banks)){if(qs.length!==20)throw new Error(`${name}: expected 20 questions`);for(const [i,q] of qs.entries())if(!Array.isArray(q.o)||q.o.length!==4)throw new Error(`${name} Q${i+1}: expected 4 options`)}
+for(const html of ['index.html','recruiter.html','settings.html','login.html']){const s=fs.readFileSync(path.join(root,html),'utf8');for(const m of s.matchAll(/(?:src|href)="(\/assets\/[^"?#]+)"/g)){const f=path.join(root,m[1].slice(1));if(!fs.existsSync(f))throw new Error(`${html}: missing ${m[1]}`)}}
+const client=fs.readFileSync(path.join(root,'assets/candidate.js'),'utf8')+fs.readFileSync(path.join(root,'assets/recruiter.js'),'utf8');if(/SUPABASE_SERVICE_ROLE_KEY|OPENAI_API_KEY|RESEND_API_KEY|GOOGLE_PRIVATE_KEY/.test(client))throw new Error('Server secret referenced in client code');
+const email=fs.readFileSync(path.join(root,'api/email.js'),'utf8');if(/b\.to\b|to:\s*\[b\./.test(email))throw new Error('Email endpoint accepts arbitrary recipient');
+const apiFiles=[];const walk=d=>{for(const e of fs.readdirSync(d,{withFileTypes:true})){const p=path.join(d,e.name);if(e.isDirectory())walk(p);else if(e.isFile()&&e.name.endsWith('.js'))apiFiles.push(p)}};walk(path.join(root,'api'));if(apiFiles.length>12)throw new Error(`Vercel Hobby limit exceeded: ${apiFiles.length} serverless functions`);
+console.log('smoke=PASS');console.log('banks=',Object.fromEntries(Object.entries(banks).map(([k,v])=>[k,v.length])));
