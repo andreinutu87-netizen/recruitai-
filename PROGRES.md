@@ -28,6 +28,11 @@
 
 - Verificare independentă a întregului diff; reparate: compania la cererile GDPR, joburi goale în cloud, joburile companiei recrutorului, apostrof la telefoane în CSV, job identificat după ID, programare doar pe orele oferite, locația interviului din job.
 
+- Calendar: erori clare la /api/calendar (GOOGLE_KEY_INVALID, GOOGLE_AUTH_FAILED, CALENDAR_NOT_SHARED_OR_WRONG_ID, CALENDAR_NOT_CONFIGURED) cu indicații; cheia acceptată în mai multe formate.
+- Consolă: rezultatul interviului (Finalizat / Neprezentat / Anulat), căutare, Reîncarcă; anularea șterge și evenimentul din Google Calendar.
+- Candidat: progresul se păstrează la refresh (inclusiv la alegerea orei); se șterge după programare.
+- A doua verificare independentă; reparate problemele găsite.
+
 ## Apoi
 1. Email (Resend): RESEND_API_KEY + EMAIL_FROM cu domeniu verificat.
 2. Texte legale finale pentru primul client.

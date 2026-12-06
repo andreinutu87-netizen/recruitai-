@@ -3,7 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "check": "node --check assets/core.js && node --check assets/assessments.js && node --check assets/candidate.js && node --check assets/recruiter.js && node --check assets/settings.js && node --check assets/login.js && node --check assets/privacy.js && node --check server/_lib.js && node --check api/ai.js && node --check api/applications.js && node --check api/auth.js && node --check api/company.js && node --check api/privacy.js && node --check api/email.js && node --check api/calendar.js && node --check api/jobs.js && node --check api/interviews.js && node --check api/health.js && node --check api/cron.js",
+    "check": "node --check assets/core.js && node --check assets/assessments.js && node --check assets/candidate.js && node --check assets/recruiter.js && node --check assets/settings.js && node --check assets/login.js && node --check assets/privacy.js && node --check server/_lib.js && node --check server/google.js && node --check api/ai.js && node --check api/applications.js && node --check api/auth.js && node --check api/company.js && node --check api/privacy.js && node --check api/email.js && node --check api/calendar.js && node --check api/jobs.js && node --check api/interviews.js && node --check api/health.js && node --check api/cron.js",
     "test": "npm run check && node tests/smoke.mjs && node tests/api.mjs"
   }
 }
