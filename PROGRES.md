@@ -21,6 +21,11 @@
 - Securitate: emailuri cu nume escapate, limită la login/email/calendar/interviuri, JSON invalid -> 400, indiciul întrebării nu mai e trimis la AI.
 - Texte în română pe toate paginile; linkul spre consolă scos din pagina candidatului.
 
+- Teste automate pentru server în `npm test` (tests/api.mjs).
+- Consolă: data interviului în tabel și în detalii; export CSV pentru Excel.
+- Teste de angajare: variantele greșite rescrise ca alegeri credibile (punctaje neschimbate).
+- Pagină publică `/date-personale.html` pentru cereri GDPR; în Setări, lista cererilor cu schimbare de status.
+
 ## Apoi
 1. Email (Resend): RESEND_API_KEY + EMAIL_FROM cu domeniu verificat.
 2. Texte legale finale pentru primul client.

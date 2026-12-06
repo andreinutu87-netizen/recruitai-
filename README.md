@@ -8,6 +8,7 @@ RecruitAI is a production-oriented recruitment SaaS MVP with a safe local demo m
 - `/login.html` — recruiter login.
 - `/recruiter.html` — recruiter dashboard.
 - `/settings.html` — company/integration/privacy settings.
+- `/date-personale.html` — public GDPR request form for candidates (access / correction / deletion).
 
 ## Stack
 - Static HTML/CSS/JavaScript candidate + recruiter UI.
@@ -40,11 +41,16 @@ Without cloud credentials, candidate and recruiter flows use browser localStorag
 - Assessments produce descriptive signals; final hiring decisions remain with authorized HR staff.
 - Missing requirements route to `NEEDS_HUMAN_REVIEW` rather than an automatic final rejection.
 - Email recipients are resolved server-side from the stored application; the browser cannot choose an arbitrary recipient.
+- Application status is computed server-side from the job requirements stored in the database; the status sent by the browser is ignored.
+- Interview booking (calendar and `/api/interviews`) is accepted only for `INTERVIEW_ELIGIBLE` applications, on offered and still-free slots.
+- Candidate data inserted into emails is HTML-escaped; login, email, calendar and interview endpoints are rate limited.
 
 ## Validation
 Run:
 ```bash
 npm test
 ```
+
+`npm test` runs syntax checks, `tests/smoke.mjs` and `tests/api.mjs` (server logic with mocked Supabase, Google and Resend).
 
 See `STATUS.md` for full implementation status.

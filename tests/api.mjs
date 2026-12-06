@@ -11,6 +11,8 @@ globalThis.fetch=async(u,o={})=>{u=String(u);const m=o.method||'GET';let out=[];
  else if(u.includes('/events')){st.event=JSON.parse(o.body);out={id:'ev'}}
  else if(u.includes('resend')){st.emailHtml=JSON.parse(o.body).html;out={id:'em'}}
  else if(u.includes('token?grant_type'))return{ok:false,status:400,json:async()=>({}),text:async()=>'{}'};
+ else if(u.includes('/rest/v1/companies'))out=[{id:'c1'}];
+ else if(u.includes('/rest/v1/privacy_requests')&&m==='POST')out=[{id:'p1'}];
  else if(u.includes('/rest/v1/jobs'))out=[JOB];
  else if(u.includes('/rest/v1/applications')&&m==='POST'){st.inserted=JSON.parse(o.body);out=[{id:'a1',...st.inserted}]}
  else if(u.includes('/rest/v1/applications')&&m==='GET')out=[{id:'a1',company_id:'c1',name:'<b>Ion</b>',email:'i@test.ro',job_id:'j1',status:st.appStatus,jobs:{title:JOB.title,location:'Chitila'}}];
@@ -48,4 +50,9 @@ const fixed={method:'POST',query:{action:'login'},headers:{'x-forwarded-for':'10
 ok(codes[0]===401&&codes[10]===429,'login: limită de încercări');
 const bad={method:'POST',query:{},headers:{'x-forwarded-for':'10.8.8.8'},async *[Symbol.asyncIterator](){yield '{x'}};r=res();await apps(bad,r);ok(r.code===400,'JSON invalid -> 400');
 
+const priv=await imp('api/privacy.js');
+r=await call(priv,'POST',{companySlug:'demo-company',email:'c@test.ro',requestType:'deletion'});ok(r.code===201,'GDPR: cerere publică înregistrată');
+r=await call(priv,'POST',{email:'nu-e-email',requestType:'deletion'});ok(r.code===400,'GDPR: email invalid respins');
+r=await call(priv,'GET');ok(r.code===401,'GDPR: lista cere autentificare');
+r=await call(priv,'PATCH',{status:'COMPLETED'},{id:'x'});ok(r.code===401,'GDPR: modificarea cere autentificare');
 if(failed){console.error(`api=FAIL (${failed})`);process.exit(1)}console.log('api=PASS');
