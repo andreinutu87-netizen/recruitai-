@@ -6,8 +6,8 @@ Object.assign(process.env,{SUPABASE_URL:'https://db.test',SUPABASE_SECRET_KEY:'s
 const JOB={id:'j1',company_id:'c1',title:'Assistant Team Leader',location:'Chitila',requirements:{shift:true,license:true,vehicle:true,experience:true}};
 const st={appStatus:'INTERVIEW_ELIGIBLE',inserted:null,busy:[],event:null,interview:false,emailHtml:''};
 globalThis.fetch=async(u,o={})=>{u=String(u);const m=o.method||'GET';let out=[];
- if(u.includes('oauth2'))out={access_token:'t'};
- else if(u.includes('freeBusy'))out={calendars:{'cal@test':{busy:st.busy}}};
+ if(u.includes('oauth2')){if(st.tokenFail)return{ok:false,status:400,json:async()=>({error:'invalid_grant'})};out={access_token:'t'}}
+ else if(u.includes('freeBusy'))out={calendars:{'cal@test':st.fbErr?{errors:[{reason:'notFound'}]}:{busy:st.busy}}};
  else if(u.includes('/events')){st.event=JSON.parse(o.body);out={id:'ev'}}
  else if(u.includes('resend')){st.emailHtml=JSON.parse(o.body).html;out={id:'em'}}
  else if(u.includes('/auth/v1/user'))return{ok:false,status:401,json:async()=>({}),text:async()=>'{}'};
@@ -60,4 +60,8 @@ r=await call(priv,'PATCH',{status:'COMPLETED'},{id:'x'});ok(r.code===401,'GDPR: 
 const jobsH=await imp('api/jobs.js');
 r=await call(jobsH,'GET');ok(r.code===200,'joburi publice pentru compania implicită');
 const rq={method:'GET',query:{},headers:{authorization:'Bearer t','x-forwarded-for':'10.7.7.7'}},rr=res();await jobsH(rq,rr);ok(rr.code===401,'joburile recrutorului cer sesiune validă');
+st.tokenFail=true;r=await call(cal,'GET');ok(r.code===502&&r.body.error==='GOOGLE_AUTH_FAILED'&&r.body.hint,'calendar: eroare clară la autentificare Google');st.tokenFail=false;
+st.fbErr=true;r=await call(cal,'GET');ok(r.body.error==='CALENDAR_NOT_SHARED_OR_WRONG_ID','calendar: eroare clară la calendar nepartajat');st.fbErr=false;
+const goodKey=process.env.GOOGLE_PRIVATE_KEY;process.env.GOOGLE_PRIVATE_KEY='nu-e-cheie';r=await call(cal,'GET');ok(r.body.error==='GOOGLE_KEY_INVALID','calendar: cheie invalidă detectată');
+process.env.GOOGLE_PRIVATE_KEY='"'+goodKey+'",';r=await call(cal,'GET');ok(r.code===200,'calendar: cheie cu ghilimele acceptată');process.env.GOOGLE_PRIVATE_KEY=goodKey;
 if(failed){console.error(`api=FAIL (${failed})`);process.exit(1)}console.log('api=PASS');
