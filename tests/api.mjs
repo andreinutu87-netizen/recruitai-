@@ -64,4 +64,5 @@ st.tokenFail=true;r=await call(cal,'GET');ok(r.code===502&&r.body.error==='GOOGL
 st.fbErr=true;r=await call(cal,'GET');ok(r.body.error==='CALENDAR_NOT_SHARED_OR_WRONG_ID','calendar: eroare clară la calendar nepartajat');st.fbErr=false;
 const goodKey=process.env.GOOGLE_PRIVATE_KEY;process.env.GOOGLE_PRIVATE_KEY='nu-e-cheie';r=await call(cal,'GET');ok(r.body.error==='GOOGLE_KEY_INVALID','calendar: cheie invalidă detectată');
 process.env.GOOGLE_PRIVATE_KEY='"'+goodKey+'",';r=await call(cal,'GET');ok(r.code===200,'calendar: cheie cu ghilimele acceptată');process.env.GOOGLE_PRIVATE_KEY=goodKey;
+r=await call(ints,'PATCH',{status:'COMPLETED'},{id:'i1'});ok(r.code===401,'interviu: schimbarea statusului cere autentificare');
 if(failed){console.error(`api=FAIL (${failed})`);process.exit(1)}console.log('api=PASS');
