@@ -6,12 +6,10 @@
 - Server: statusul aplicației se calculează din cerințele jobului; programarea se acceptă doar pentru candidați eligibili.
 - Calendar: eveniment doar pentru aplicații eligibile, pe sloturi libere, cu datele luate din baza de date.
 
-## Unde am rămas: Google Calendar
-- Google Cloud: proiectul „My First Project”, Calendar API activat, cont tehnic `recruitai-calendar` creat.
-- Calendarul „Interviuri RecruitAI” creat și partajat cu contul tehnic.
-- Variabilele GOOGLE_* puse în Vercel, dar aplicația încă afișează orele demo („Luni 10:00”).
-- Următorul pas: deschide `/api/calendar` și vezi dacă scrie CALENDAR_NOT_CONFIGURED (variabile/redeploy)
-  sau CALENDAR_PROVIDER_ERROR (cheie, Calendar ID sau partajare greșite).
+## Stare la 14 decembrie 2026
+- Google Calendar funcționează cap-coadă: ore reale, programare confirmată, eveniment în calendarul „Interviuri RecruitAI”.
+- Login recrutor și consola funcționează în producție.
+- Rămase: emailuri (Resend, necesită domeniu propriu), texte legale finale, primul client (pilot gratuit).
 
 ## Ramura „imbunatatiri” (de verificat și unit în main)
 - Joburile create în consolă apar și candidaților (se încarcă din baza de date) și au un test ales din listă.
